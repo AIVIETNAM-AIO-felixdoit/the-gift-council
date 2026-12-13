@@ -147,34 +147,32 @@ def scenes_markup(preview):
     ]
 
 
-SCRIPT = r'''
-window.__timelines = window.__timelines || {};
-const tl = gsap.timeline({ paused: true });
-document.querySelectorAll('section.shot').forEach((section, index) => {
-  const start = Number(section.dataset.start);
-  const length = Number(section.dataset.duration);
-  const scene = section.querySelector('.scene');
+SCENE_SCRIPT = r'''
+(() => {
+  window.__timelines = window.__timelines || {};
+  const id = '__SHOT_ID__';
+  const index = __SHOT_INDEX__;
+  const length = __SHOT_LENGTH__;
+  const scene = document.querySelector('#' + id + ' .scene');
+  const tl = gsap.timeline({ paused: true });
   const moving = scene.querySelectorAll('.moving');
-  if (index > 0) tl.fromTo(scene, { opacity: 0 }, { opacity: 1, duration: .74, ease: 'sine.inOut', immediateRender: false }, start);
-  if (section.nextElementSibling?.classList.contains('shot')) {
-    const nextStart = Number(section.nextElementSibling.dataset.start);
-    tl.to(scene, { opacity: 0, duration: .48, ease: 'sine.inOut' }, nextStart + .08);
-  }
+  if (index > 0) tl.fromTo(scene, { opacity: 0 }, { opacity: 1, duration: .74, ease: 'sine.inOut' }, 0);
+  if (index < 10) tl.to(scene, { opacity: 0, duration: .48, ease: 'sine.inOut' }, length - .64);
   moving.forEach((element, n) => {
     const rotation = element.classList.contains('postcard') ? [-6, 5, -3][n % 3] : 0;
-    tl.fromTo(element, { y: 33, opacity: 0, rotate: rotation * 2 }, { y: 0, opacity: 1, rotate: rotation, duration: .66, ease: 'power3.out', immediateRender: false }, start + .17 + n * .088);
+    tl.fromTo(element, { y: 33, opacity: 0, rotate: rotation * 2 }, { y: 0, opacity: 1, rotate: rotation, duration: .66, ease: 'power3.out' }, .17 + n * .088);
   });
   const picture = scene.querySelector('.picture');
   const media = scene.querySelector('.record-media');
   const power = scene.querySelector('.flow-line');
-  if (picture) tl.fromTo(picture, { scale: 1.025, x: -6 }, { scale: 1.095, x: 13, duration: length, ease: 'sine.inOut', immediateRender: false }, start);
-  if (media) tl.fromTo(media, { scale: 1.03, x: -3 }, { scale: index === 5 ? 1.20 : 1.10, x: index === 5 ? -68 : 5, duration: length, ease: 'sine.inOut', immediateRender: false }, start);
-  if (power) tl.fromTo(power, { scaleX: 0 }, { scaleX: 1, duration: 1.68, ease: 'sine.inOut', immediateRender: false }, start + .3);
+  if (picture) tl.fromTo(picture, { scale: 1.025, x: -6 }, { scale: 1.095, x: 13, duration: length, ease: 'sine.inOut' }, 0);
+  if (media) tl.fromTo(media, { scale: 1.03, x: -3 }, { scale: index === 5 ? 1.20 : 1.10, x: index === 5 ? -68 : 5, duration: length, ease: 'sine.inOut' }, 0);
+  if (power) tl.fromTo(power, { scaleX: 0 }, { scaleX: 1, duration: 1.68, ease: 'sine.inOut' }, .3);
   scene.querySelectorAll('.flake').forEach((flake, n) => {
-    tl.fromTo(flake, { x: 0, y: -27, opacity: .2 }, { x: n % 2 ? 33 : -28, y: 56 + n % 7 * 12, opacity: .55, duration: length, ease: 'sine.inOut', immediateRender: false }, start);
+    tl.fromTo(flake, { x: 0, y: -27, opacity: .2 }, { x: n % 2 ? 33 : -28, y: 56 + n % 7 * 12, opacity: .55, duration: length, ease: 'sine.inOut' }, 0);
   });
-});
-window.__timelines['gift-council'] = tl;
+  window.__timelines[id] = tl;
+})();
 '''
 
 
@@ -235,14 +233,20 @@ def main(preview):
     (WORK / 'scenes.json').write_text(json.dumps(scenes, indent=2), encoding='utf-8')
 
     stages = []
+    compositions = ROOT / 'compositions'
+    compositions.mkdir(exist_ok=True)
     for i, (scene, markup) in enumerate(zip(scenes, scenes_markup(preview))):
         start, duration = scene['start'], scene['duration']
-        markup = markup.replace('data-start="0" data-duration="999"', f'data-start="{start:.3f}" data-duration="{duration:.3f}"')
-        stages.append(f'<section id="shot-{i + 1}" class="shot clip" data-start="{start:.3f}" data-duration="{duration:.3f}" data-track-index="{i % 2}" style="z-index:{i + 1}" data-layout-allow-overlap>{markup}</section>')
+        shot_id = f'shot-{i + 1}'
+        markup = markup.replace('data-duration="999"', f'data-duration="{duration:.3f}"')
+        script = SCENE_SCRIPT.replace('__SHOT_ID__', shot_id).replace('__SHOT_INDEX__', str(i)).replace('__SHOT_LENGTH__', f'{duration:.3f}')
+        composition = f'''<template><div id="{shot_id}" data-composition-id="{shot_id}" data-width="1920" data-height="1080" style="position:absolute;inset:0" data-layout-allow-overlap>{markup}</div><script>{script}</script></template>'''
+        (compositions / f'{shot_id}.html').write_text(composition, encoding='utf-8')
+        stages.append(f'<section id="{shot_id}" class="shot clip" data-composition-id="{shot_id}" data-composition-src="compositions/{shot_id}.html" data-start="{start:.3f}" data-duration="{duration:.3f}" data-width="1920" data-height="1080" data-track-index="{i % 2}" style="z-index:{i + 1}" data-layout-allow-overlap></section>')
     audio = '' if preview else f'<audio class="clip" id="mixed-score" data-start="0" data-duration="{total:.3f}" data-track-index="4" src="assets/mix.wav"></audio>'
     document = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>The Gift Council Demo</title><link rel="stylesheet" href="film.css"></head>
 <body><main id="film" data-composition-id="gift-council" data-width="1920" data-height="1080" data-duration="{total:.3f}" data-fps="60">{''.join(stages)}{audio}</main>
-<script src="assets/gsap.min.js"></script><script>{SCRIPT}</script></body></html>'''
+<script src="assets/gsap.min.js"></script><script>window.__timelines = {{ 'gift-council': gsap.timeline({{ paused: true }}) }};</script></body></html>'''
     (ROOT / 'index.html').write_text(document, encoding='utf-8')
     print(f'Prepared {len(scenes)} scenes, {total:.2f} seconds at {FPS} fps.')
 

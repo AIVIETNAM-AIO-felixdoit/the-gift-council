@@ -5,6 +5,7 @@ video/work/
 video/assets/
 video/.hyperframes/
 video/index.html
+video/compositions/
 submission/*.mp4
 submission/*.zip
 test-results/
