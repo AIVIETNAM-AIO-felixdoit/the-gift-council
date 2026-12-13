@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env*
+video/work/
+video/assets/
+video/.hyperframes/
+video/index.html
+submission/*.mp4
+submission/*.zip
+test-results/

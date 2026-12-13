@@ -1,0 +1,11 @@
+Every Christmas, one question starts a little trouble at the North Pole. What do you get someone who already has enough stuff?
+I built The Gift Council for the space between a vague idea and a gift that actually feels right.
+This letter is for a made-up friend named Nora. She loves hiking, taking photos, and drinking hot coffee outdoors. I have forty dollars.
+I send the letter, and the workshop looks for gifts that fit the interests and stay inside the budget.
+Pip looks for something useful. Holly cares about the memory it makes. Jinx wants the surprise that everyone will talk about.
+The elves put three different ideas on the table. Each one gets a chance to explain its pick and challenge another elf.
+Then Santa makes the final call. The seal opens, and the letter shows the recommended gift, the estimated price, and why it fits Nora.
+I can save that idea for later or ask the elves for another round. The saved list stays on this device.
+Here is what happens under the wrapping paper. A small language model compares the interests with our gift catalog, right in the browser.
+The challenge I had to solve was keeping a good recommendation from breaking the budget. I learned that a hard rule and an AI similarity score do different jobs.
+The gift is up to you. The argument belongs to the elves.

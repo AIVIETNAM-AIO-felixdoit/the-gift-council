@@ -1,0 +1,98 @@
+1
+00:00:01,050 --> 00:00:06,605
+Every Christmas, one question starts a little
+trouble at the North Pole. What do
+
+2
+00:00:06,605 --> 00:00:09,730
+you get someone who already has enough stuff?
+
+3
+00:00:10,400 --> 00:00:15,119
+I built The Gift Council for the space between
+a vague idea and a gift that
+
+4
+00:00:15,119 --> 00:00:16,440
+actually feels right.
+
+5
+00:00:17,110 --> 00:00:23,154
+This letter is for a made-up friend named Nora.
+She loves hiking, taking photos,
+
+6
+00:00:23,154 --> 00:00:27,310
+and drinking hot coffee outdoors. I have forty
+dollars.
+
+7
+00:00:27,980 --> 00:00:32,490
+I send the letter, and the workshop looks for
+gifts that fit the interests and
+
+8
+00:00:32,490 --> 00:00:33,820
+stay inside the budget.
+
+9
+00:00:34,490 --> 00:00:40,317
+Pip looks for something useful. Holly cares
+about the memory it makes. Jinx wants
+
+10
+00:00:40,317 --> 00:00:43,410
+the surprise that everyone will talk about.
+
+11
+00:00:44,080 --> 00:00:49,165
+The elves put three different ideas on the
+table. Each one gets a chance to
+
+12
+00:00:49,165 --> 00:00:52,080
+explain its pick and challenge another elf.
+
+13
+00:00:52,750 --> 00:00:58,063
+Then Santa makes the final call. The seal
+opens, and the letter shows the
+
+14
+00:00:58,063 --> 00:01:02,430
+recommended gift, the estimated price, and why
+it fits Nora.
+
+15
+00:01:03,100 --> 00:01:08,595
+I can save that idea for later or ask the elves
+for another round. The saved list
+
+16
+00:01:08,595 --> 00:01:10,020
+stays on this device.
+
+17
+00:01:10,690 --> 00:01:15,755
+Here is what happens under the wrapping paper.
+A small language model compares the
+
+18
+00:01:15,755 --> 00:01:19,090
+interests with our gift catalog, right in the
+browser.
+
+19
+00:01:19,760 --> 00:01:24,800
+The challenge I had to solve was keeping a good
+recommendation from breaking the
+
+20
+00:01:24,800 --> 00:01:29,840
+budget. I learned that a hard rule and an AI
+similarity score do different jobs.
+
+21
+00:01:30,510 --> 00:01:34,030
+The gift is up to you. The argument belongs to
+the elves.
