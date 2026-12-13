@@ -1,5 +1,7 @@
 # Devpost entry
 
+[View on Devpost](https://devpost.com/software/the-gift-council) · [Watch on YouTube](https://youtu.be/Z-N8xOFTHZ8) · [English subtitles](the-gift-council-en.srt)
+
 ## Project name
 
 The Gift Council
