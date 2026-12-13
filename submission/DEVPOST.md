@@ -36,7 +36,8 @@ We’d like to expand the catalog with local makers and secondhand ideas, and te
 
 ## Try it out
 
-- Add the public app link and the source repository link after publishing.
+- [Live workshop](https://aivietnam-aio-felixdoit.github.io/the-gift-council/)
+- [Source code on GitHub](https://github.com/AIVIETNAM-AIO-felixdoit/the-gift-council)
 - Add the optional video link after uploading the MP4. Select Unlisted or Public.
 - Enter the name of every actual teammate. The app’s fictional sample recipients do not belong in this field.
 
@@ -68,5 +69,5 @@ Budget one additional minute for questions. Switch plural wording to first perso
 ## Optional video upload
 
 - **Title** — The Gift Council | AI Sprouts Winter Hackathon Demo
-- **Description** — Three elves debate which gift best fits a real budget and a fictional recipient’s interests. This walkthrough shows the local AI matching, elf rebuttals, and Santa’s final pick. Add the app and source links before uploading.
+- **Description** — Three elves debate which gift best fits a budget and a fictional recipient’s interests. This walkthrough shows the local AI matching, elf rebuttals, and Santa’s final pick. [Live workshop](https://aivietnam-aio-felixdoit.github.io/the-gift-council/) and [source code](https://github.com/AIVIETNAM-AIO-felixdoit/the-gift-council).
 - **Visibility** — Unlisted or Public.

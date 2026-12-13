@@ -4,8 +4,9 @@
 
 **Give three opinionated elves a budget and a few interests. Santa chooses the gift.**
 
-[![Vite](https://img.shields.io/badge/Vite-static%20app-294D3C)](https://vite.dev/) [![MiniLM](https://img.shields.io/badge/MiniLM-browser%20inference-872C38)](https://huggingface.co/Xenova/all-MiniLM-L6-v2) [![AI Sprouts Winter Hackathon](https://img.shields.io/badge/AI%20Sprouts-Winter%20Hackathon-C2985D)](https://ai-sprouts-winter-hackathon.devpost.com/)
+[![Live workshop](https://img.shields.io/badge/Live-workshop-294D3C)](https://aivietnam-aio-felixdoit.github.io/the-gift-council/) [![Vite](https://img.shields.io/badge/Vite-static%20app-294D3C)](https://vite.dev/) [![MiniLM](https://img.shields.io/badge/MiniLM-browser%20inference-872C38)](https://huggingface.co/Xenova/all-MiniLM-L6-v2) [![AI Sprouts Winter Hackathon](https://img.shields.io/badge/AI%20Sprouts-Winter%20Hackathon-C2985D)](https://ai-sprouts-winter-hackathon.devpost.com/)
 
+- **[Live workshop](https://aivietnam-aio-felixdoit.github.io/the-gift-council/)** with the gift letter and local AI inference.
 - **[Submission walkthrough](submission/DEVPOST.md)** with a sample brief and a three-minute live demo.
 - **[Project requirements](https://ai-sprouts-winter-hackathon.devpost.com/#requirements)** from the AI Sprouts Winter Hackathon.
 
